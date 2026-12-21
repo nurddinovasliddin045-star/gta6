@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Theft Auto VI — Leonida Shtatiga Xush Kelibsiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Outfit / Bebas Neue for GTA-inspired display headers -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'vice-bg': '#0a0a0f',
+                        'vice-card': '#12121d',
+                        'vice-pink': '#ff2a85',
+                        'vice-cyan': '#00f0ff',
+                        'vice-orange': '#ff7b00',
+                        'vice-purple': '#9d00ff',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif'],
+                        'display': ['Outfit', 'sans-serif'],
+                        'gta': ['Bebas Neue', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Asosiy Vice City neon stillari */
+        body {
+            background-color: #0a0a0f;
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* Neon matn effektlari */
+        .neon-text-pink {
+            text-shadow: 0 0 10px rgba(255, 42, 133, 0.7), 0 0 25px rgba(255, 42, 133, 0.4);
+        }
+        .neon-text-cyan {
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.7), 0 0 25px rgba(0, 240, 255, 0.4);
+        }
+
+        /* Vice City quyosh botishi gradienti */
+        .sunset-gradient {
+            background: linear-gradient(135deg, #ff2a85 0%, #9d00ff 50%, #ff7b00 100%);
+        }
+        .sunset-text {
+            background: linear-gradient(90deg, #ff2a85, #ff7b00, #00f0ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Glassmorphism kartalar */
+        .glass-card {
+            background: rgba(18, 18, 29, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 42, 133, 0.5);
+            box-shadow: 0 10px 30px -10px rgba(255, 42, 133, 0.25);
+            transform: translateY(-4px);
+        }
+
+        /* Maxsus scroll chizig'i */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0f;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #ff2a85, #00f0ff);
+            border-radius: 4px;
+        }
+
+        /* Animatsiyalar */
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.05); }
+        }
+        .animate-glow {
+            animation: pulse-glow 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-vice-pink selection:text-white">
+
+    <!-- 1. NAVIGATSIYA PANELI -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-vice-bg/80 backdrop-blur-md border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <a href="#home" class="flex items-center gap-2 group">
+                    <span class="font-display font-black text-3xl tracking-tighter text-white group-hover:text-vice-pink transition-colors">
+                        GTA<span class="sunset-text ml-1">VI</span>
+                    </span>
+                    <span class="hidden sm:inline-block text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-vice-pink/20 text-vice-pink border border-vice-pink/30 font-semibold">
+                        Leonida
+                    </span>
+                </a>
+
+                <!-- Desktop Havolalar -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-300">
+                    <a href="#home" class="hover:text-vice-cyan transition-colors">Bosh sahifa</a>
+                    <a href="#about" class="hover:text-vice-cyan transition-colors">O'yin haqida</a>
+                    <a href="#characters" class="hover:text-vice-cyan transition-colors">Qahramonlar</a>
+                    <a href="#locations" class="hover:text-vice-cyan transition-colors">Joylar</a>
+                    <a href="#media" class="hover:text-vice-cyan transition-colors">Treyler</a>
+                    <a href="#news" class="hover:text-vice-cyan transition-colors">Yangiliklar</a>
+                </nav>
+
+                <!-- Mobil Menyu Tugmasi -->
+                <div class="flex items-center gap-4">
+                    <button onclick="openTrailerModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white bg-gradient-to-r from-vice-pink to-vice-purple hover:shadow-[0_0_20px_rgba(255,42,133,0.6)] transition-all">
+                        <i class="fa-solid fa-play text-xs"></i> Treyler
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white p-2 focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Menyu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-vice-card/95 backdrop-blur-xl border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
+            <a href="#home" class="block py-2 text-gray-300 hover:text-vice-cyan font-medium">Bosh sahifa</a>
+            <a href="#about" class="block py-2 text-gray-300 hover:text-vice-cyan font-medium">O'yin haqida</a>
+            <a href="#characters" class="block py-2 text-gray-300 hover:text-vice-cyan font-medium">Qahramonlar</a>
+            <a href="#locations" class="block py-2 text-gray-300 hover:text-vice-cyan font-medium">Joylar</a>
+            <a href="#media" class="block py-2 text-gray-300 hover:text-vice-cyan font-medium">Treyler</a>
+            <a href="#news" class="block py-2 text-gray-300 hover:text-vice-cyan font-medium">Yangiliklar</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO BO'LIMI -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <!-- Vice City Sunset & Skyline Orqa Fon (SVG/CSS Art) -->
+        <div class="absolute inset-0 z-0">
+            <!-- Gradient Osmon -->
+            <div class="absolute inset-0 bg-gradient-to-b from-[#1a0526] via-[#4a0d38] to-[#0a0a0f]"></div>
+            <!-- Neon Quyosh -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[300px] h-[300px] sm:w-[480px] sm:h-[480px] rounded-full bg-gradient-to-b from-yellow-300 via-vice-orange to-vice-pink blur-[2px] opacity-80 animate-glow"></div>
+            <!-- Quyosh chiziqlari effekti -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[320px] h-[320px] sm:w-[500px] sm:h-[500px] rounded-full" style="background: repeating-linear-gradient(to bottom, transparent, transparent 22px, rgba(26,5,38,0.85) 22px, rgba(26,5,38,0.85) 30px);"></div>
+            
+            <!-- Vice City Shahar Silueti & Palma Daraxtlari SVG -->
+            <svg class="absolute bottom-0 left-0 w-full h-auto max-h-[60vh] opacity-90" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMax slice" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="cityGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#12061c"/>
+                        <stop offset="100%" stop-color="#0a0a0f"/>
+                    </linearGradient>
+                </defs>
+                <!-- Osmono'par binolar silueti -->
+                <path d="M0 400V280H40V230H80V260H120V190H170V290H210V150H260V120H300V250H340V180H390V270H430V110H480V140H520V220H570V160H620V240H670V90H710V110H750V260H800V170H860V230H910V130H960V210H1010V160H1060V270H1110V190H1160V240H1220V140H1270V220H1320V260H1380V200H1440V400H0Z" fill="url(#cityGrad)"/>
+                <!-- Neon chiroqlar binolarda -->
+                <rect x="230" y="160" width="12" height="4" fill="#00f0ff" opacity="0.8"/>
+                <rect x="445" y="130" width="20" height="3" fill="#ff2a85" opacity="0.9"/>
+                <rect x="682" y="105" width="16" height="4" fill="#00f0ff" opacity="0.9"/>
+                <rect x="922" y="150" width="18" height="3" fill="#ff2a85" opacity="0.8"/>
+                <rect x="1232" y="160" width="14" height="4" fill="#ff7b00" opacity="0.8"/>
+                <!-- Chap Palma -->
+                <path d="M120 400 C 125 320, 140 250, 110 180 C 145 190, 175 180, 190 195 C 155 200, 130 210, 120 220 C 165 215, 200 225, 210 245 C 170 235, 135 235, 118 238 C 80 230, 50 240, 30 265 C 55 225, 85 215, 108 212 C 65 195, 35 195, 10 210 C 40 175, 80 175, 105 180 C 80 140, 60 120, 45 110 C 75 120, 95 140, 110 165 C 115 130, 130 100, 150 90 C 135 120, 125 145, 118 175 Z" fill="#07050c"/>
+                <!-- O'ng Palma -->
+                <path d="M1320 400 C 1315 320, 1300 260, 1330 190 C 1295 200, 1265 190, 1250 205 C 1285 210, 1310 220, 1320 230 C 1275 225, 1240 235, 1230 255 C 1270 245, 1305 245, 1322 248 C 1360 240, 1390 250, 1410 275 C 1385 235, 1355 225, 1332 222 C 1375 205, 1405 205, 1430 220 C 1400 185, 1360 185, 1335 190 C 1360 150, 1380 130, 1395 120 C 1365 130, 1345 150, 1330 175 C 1325 140, 1310 110, 1290 100 C 1305 130, 1315 155, 1322 185 Z" fill="#07050c"/>
+            </svg>
+            <div class="absolute inset-0 bg-gradient-to-t from-vice-bg via-transparent to-vice-bg/40"></div>
+        </div>
+
+        <!-- Hero Matni -->
+        <div class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 mb-6">
+                <span class="w-2 h-2 rounded-full bg-vice-pink animate-ping"></span>
+                <span class="text-xs sm:text-sm font-medium tracking-wide uppercase text-gray-200">
+                    Vice City qaytmoqda
+                </span>
+            </div>
+
+            <h1 class="font-display font-black text-5xl sm:text-7xl md:text-8xl tracking-tight text-white mb-6 drop-shadow-[0_10px_25px_rgba(0,0,0,0.8)]">
+                Grand Theft Auto <span class="sunset-text neon-text-pink">VI</span>
+            </h1>
+
+            <p class="max-w-2xl mx-auto text-lg sm:text-2xl text-gray-200 font-light mb-10 leading-relaxed drop-shadow-md">
+                Leonida shtatiga xush kelibsiz — eng yirik va jonli ochiq dunyo
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="openTrailerModal()" class="w-full sm:w-auto px-8 py-4 rounded-full font-display font-bold text-base text-white bg-gradient-to-r from-vice-pink via-vice-purple to-vice-orange hover:shadow-[0_0_30px_rgba(255,42,133,0.7)] hover:scale-105 transition-all flex items-center justify-center gap-3">
+                    <i class="fa-solid fa-play"></i> Treylerni ko'rish
+                </button>
+                <a href="#about" class="w-full sm:w-auto px-8 py-4 rounded-full font-display font-bold text-base text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-all flex items-center justify-center gap-2">
+                    Batafsil <i class="fa-solid fa-arrow-down text-sm"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. O'YIN HAQIDA -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-vice-cyan text-sm font-bold uppercase tracking-widest mb-2">Yangi avlod tajribasi</h2>
+                <h3 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-4">O'yin haqida</h3>
+                <p class="text-gray-400 text-base sm:text-lg leading-relaxed">
+                    Grand Theft Auto VI sizni neon chiroqlar bilan bezatilgan Vice City ko'chalari va keng Leonida shtatiga olib boradi. Bu seriya tarixidagi eng katta va eng realistik sayohat bo'ladi.
+                </p>
+            </div>
+
+            <!-- Interaktiv Feature Kartalar -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Karta 1 -->
+                <div class="glass-card rounded-2xl p-7 group">
+                    <div class="w-12 h-12 rounded-xl bg-vice-pink/15 flex items-center justify-center text-vice-pink text-xl mb-5 group-hover:bg-vice-pink group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-3">Vice City qaytishi</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Afsonaviy shahar zamonaviy ko'rinishda: baland osmono'par binolar, tungi klublar va okean bo'yi plyajlari.
+                    </p>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="glass-card rounded-2xl p-7 group">
+                    <div class="w-12 h-12 rounded-xl bg-vice-cyan/15 flex items-center justify-center text-vice-cyan text-xl mb-5 group-hover:bg-vice-cyan group-hover:text-vice-bg transition-colors">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-3">Leonida shtati</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Shahardan tashqarida keng botqoqliklar, tropik orollar, qishloq yo'llari va sanoat hududlarini kashf eting.
+                    </p>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="glass-card rounded-2xl p-7 group">
+                    <div class="w-12 h-12 rounded-xl bg-vice-orange/15 flex items-center justify-center text-vice-orange text-xl mb-5 group-hover:bg-vice-orange group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-3">Next-Gen Grafika</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Hayratlanarli yoritish tizimi, realistik suv fizikasi, ob-havo o'zgarishlari va nihoyatda jonli aholi.
+                    </p>
+                </div>
+
+                <!-- Karta 4 -->
+                <div class="glass-card rounded-2xl p-7 group">
+                    <div class="w-12 h-12 rounded-xl bg-vice-purple/15 flex items-center justify-center text-vice-purple text-xl mb-5 group-hover:bg-vice-purple group-hover:text-white transition-colors">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h4 class="font-display font-bold text-xl text-white mb-3">Ochiq dunyo erkinligi</h4>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        O'z qoidalaringiz bo'yicha o'ynang: poygalar, suv sporti, kashfiyotlar va qiziqarli topshiriqlar sizni kutmoqda.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ASOSIY QAHRAMONLAR -->
+    <section id="characters" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0e0e16]/60 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-vice-pink text-sm font-bold uppercase tracking-widest mb-2">Ikki taqdir, bir maqsad</h2>
+                <h3 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-4">Asosiy qahramonlar</h3>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- Lucia Kartasi -->
+                <div class="glass-card rounded-3xl overflow-hidden group relative">
+                    <div class="h-72 sm:h-80 relative overflow-hidden bg-gradient-to-br from-vice-pink/40 via-vice-purple/50 to-vice-bg flex items-end p-8">
+                        <!-- Stilize SVG/Art fon -->
+                        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_right,#ff2a85,transparent_60%)]"></div>
+                        <div class="absolute top-6 right-6 text-white/10 text-8xl font-display font-black select-none">01</div>
+                        <div class="relative z-10">
+                            <span class="inline-block px-3 py-1 rounded-full bg-vice-pink text-white text-xs font-bold uppercase tracking-wider mb-3">
+                                Asosiy Qahramon
+                            </span>
+                            <h4 class="font-display font-black text-4xl text-white">Lucia</h4>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Kuchli iroda va qat'iyat sohibasi. Og'ir sinovlardan so'ng o'z hayotini o'zgartirishga qaror qilgan Lucia, Leonida shtatida omon qolish uchun har qanday xavfga tayyor. U o'z rejalariga ishonadi va har doim bir qadam oldinda yuradi.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">Strateg</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">Qat'iyatli</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">Yetakchi</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Jason Kartasi -->
+                <div class="glass-card rounded-3xl overflow-hidden group relative">
+                    <div class="h-72 sm:h-80 relative overflow-hidden bg-gradient-to-br from-vice-cyan/30 via-blue-900/50 to-vice-bg flex items-end p-8">
+                        <div class="absolute inset-0 opacity-30 bg-[radial-gradient(circle_at_top_right,#00f0ff,transparent_60%)]"></div>
+                        <div class="absolute top-6 right-6 text-white/10 text-8xl font-display font-black select-none">02</div>
+                        <div class="relative z-10">
+                            <span class="inline-block px-3 py-1 rounded-full bg-vice-cyan text-vice-bg text-xs font-bold uppercase tracking-wider mb-3">
+                                Asosiy Qahramon
+                            </span>
+                            <h4 class="font-display font-black text-4xl text-white">Jason</h4>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-300 leading-relaxed mb-6">
+                            Sovuqkon, ehtiyotkor va ishonchli hamroh. Jason Lucianing eng yaqin sherigi bo'lib, murakkab vaziyatlardan chiqishda tezkor qaror qabul qiladi. Ularning birgalikdagi sarguzashtlari butun shtatni larzaga soladi.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">Sovuqkon</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">Ishonchli</span>
+                            <span class="px-3 py-1 rounded-lg bg-white/5 border border-white/10 text-xs text-gray-300">Tezkor</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. LEONIDA JOYLARI (Interaktiv Tablar) -->
+    <section id="locations" class="py-24 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-vice-orange text-sm font-bold uppercase tracking-widest mb-2">Keng dunyoni kashf eting</h2>
+                <h3 class="font-display font-extrabold text-3xl sm:text-5xl text-white mb-4">Leonida joylari</h3>
+            </div>
+
+            <!-- Tab Tugmalari -->
+            <div class="flex flex-wrap justify-center gap-3 mb-10">
+                <button onclick="switchLocation('vice-city')" id="tab-vice-city" class="loc-tab px-6 py-3 rounded-full text-sm font-semibold transition-all bg-vice-pink text-white shadow-[0_0_15px_rgba(255,42,133,0.4)]">
+                    Vice City
+                </button>
+                <button onclick="switchLocation('leonida-keys')" id="tab-leonida-keys" class="loc-tab px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
+                    Leonida Keys
+                </button>
+                <button onclick="switchLocation('grassrivers')" id="tab-grassrivers" class="loc-tab px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
+                    Grassrivers
+                </button>
+                <button onclick="switchLocation('port-gellhorn')" id="tab-port-gellhorn" class="loc-tab px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10">
+                    Port Gellhorn
+                </button>
+            </div>
+
+            <!-- Tab Kontenti -->
+            <div id="location-display" class="glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 min-h-[380px]">
+                <div id="loc-art" class="relative p-8 flex items-end min-h-[260px] bg-gradient-to-tr from-vice-purple via-vice-pink to-vice-orange transition-all duration-500">
+                    <div class="absolute inset-0 bg-black/20"></div>
+                    <div class="relative z-10">
+                        <span id="loc-badge" class="inline-block px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-white text-xs font-semibold mb-2">
+                            Metropolis
+                        </span>
+                        <h4 id="loc-title" class="font-display font-black text-4xl text-white">Vice City</h4>
+                    </div>
+                </div>
+                <div class="p-8 sm:p-12 flex flex-col justify-center">
+                    <p id="loc-desc" class="text-gray-300 text-base sm:text-lg leading-relaxed mb-8">
+                        Leonida shtatining yuragi. Neon chiroqlarga burkangan mehmonxonalar, hashamatli yaxtalar, qimmatbaho avtomobillar va hech qachon uxlamaydigan tungi hayot markazi.
+                    </p>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                            <span class="block text-xs text-gray-400 mb-1">Muhit</span>
+                            <span id="loc-vibe" class="font-semibold text-white">Neon & Glamour</span>
+                        </div>
+                        <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                            <span class="block text-xs text-gray-400 mb-1">Asosiy mashg'ulot</span>
+                            <span id="loc-activity" class="font-semibold text-white">Tungi klublar & Poygalar</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. MEDIA VA TREYLER GALEREYASI -->
+    <section id="media" class="py-24 px-4 sm:px-6 lg:px-8 bg-[#0e0e16]/60 border-t border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <h2 class="text-vice-cyan text-sm font-bold uppercase tracking-widest mb-2">Vizual sayohat</h2>
+                    <h3 class="font-display font-extrabold text-3xl sm:text-5xl text-white">Treyler va Lavhalar</h3>
+                </div>
+                <button onclick="openTrailerModal()" class="inline-flex items-center gap-2 text-vice-pink hover:text-vice-cyan font-semibold transition-colors">
+                    <i class="fa-solid fa-circle-play text-xl"></i> Treyler pleyerini ochish
+                </button>
+            </div>
+
+            <!-- Skrinshot Galereya Kartalari (CSS/SVG Art) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Art 1: Vice City Plyaji -->
+                <div onclick="openTrailerModal()" class="group cursor-pointer rounded-2xl overflow-hidden relative h-64 border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-b from-[#2b1055] via-[#d81159] to-[#ff7b00] group-hover:scale-105 transition-transform duration-500"></div>
+                    <!-- Quyosh va suv -->
+                    <div class="absolute bottom-1/3 left-1/2 -translate-x-1/2 w-24 h-24 rounded-full bg-yellow-200 opacity-90 blur-[1px]"></div>
+                    <div class="absolute bottom-0 left-0 right-0 h-1/3 bg-gradient-to-b from-[#1e3c72] to-[#0a0a0f] opacity-90"></div>
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex flex-col justify-end p-6">
+                        <span class="text-xs font-bold text-vice-cyan uppercase tracking-wider">Lavha 01</span>
+                        <h4 class="font-display font-bold text-xl text-white">Vice City Plyaji</h4>
+                    </div>
+                </div>
+
+                <!-- Art 2: Neon Trassa -->
+                <div onclick="openTrailerModal()" class="group cursor-pointer rounded-2xl overflow-hidden relative h-64 border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-br from-[#0a0a0f] via-[#240046] to-[#ff006e] group-hover:scale-105 transition-transform duration-500"></div>
+                    <!-- Perspektiv chiziqlar -->
+                    <div class="absolute bottom-0 inset-x-0 h-1/2 opacity-50" style="background: repeating-linear-gradient(90deg, transparent, transparent 30px, #00f0ff 30px, #00f0ff 32px); transform: perspective(200px) rotateX(60deg);"></div>
+                    <div class="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors flex flex-col justify-end p-6">
+                        <span class="text-xs font-bold text-vice-pink uppercase tracking-wider">Lavha 02</span>
+                        <h4 class="font-display font-bold text-xl text-white">Neon Trassa</h4>
+                    </div>
+                </div>
+
+                <!-- Art 3: Quyosh Botishi va Palmalar -->
+                <div onclick="openTrailerModal()" class="group cursor-pointer rounded-2xl overflow-hidden relative h-64 border border-white/10">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-[#ff7b00] via-[#ff2a85] to-[#3a0ca3] group-hover:scale-105 transition-transform duration-500"></div>
+                    <div class="absolute inset-0 bg-black/25 group-hover:bg-black/10 transition-colors flex flex-col justify-end p-6">
+                        <span class="text-xs font-bold text-yellow-300 uppercase tracking-wider">Lavha 03</span>
+                        <h4 class="font-display font-bold text-xl text-white">Quyosh Botishi & Palmalar</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. YANGILIKLAR VA OBUNA -->
+    <section id="news" class="py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-vice-pink/15 blur-[100px]"></div>
+        <div class="absolute -top-32 -right-32 w-96 h-96 rounded-full bg-vice-cyan/15 blur-[100px]"></div>
+
+        <div class="max-w-3xl mx-auto glass-card rounded-3xl p-8 sm:p-14 text-center relative z-10">
+            <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-vice-pink to-vice-orange flex items-center justify-center text-white text-2xl mb-6 shadow-lg">
+                <i class="fa-solid fa-envelope-open-text"></i>
+            </div>
+            <h3 class="font-display font-extrabold text-3xl sm:text-4xl text-white mb-4">Yangiliklarga obuna bo'ling</h3>
+            <p class="text-gray-300 mb-8 max-w-xl mx-auto">
+                GTA VI haqidagi eng so'nggi xabarlar, muxlislar tahlillari va yangi lavhalar haqida birinchilardan bo'lib xabardor bo'ling.
+            </p>
+
+            <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                <input type="email" id="email-input" required placeholder="Elektron pochtangizni kiriting..." class="flex-1 px-5 py-4 rounded-full bg-white/5 border border-white/15 text-white placeholder-gray-400 focus:outline-none focus:border-vice-cyan transition-colors">
+                <button type="submit" class="px-8 py-4 rounded-full font-display font-bold text-white bg-gradient-to-r from-vice-pink to-vice-purple hover:shadow-[0_0_20px_rgba(255,42,133,0.5)] transition-all whitespace-nowrap">
+                    Obuna bo'lish
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="border-t border-white/10 bg-[#07070b] py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <span class="font-display font-black text-2xl text-white tracking-tight">
+                    GTA <span class="sunset-text">VI</span>
+                </span>
+                <p class="text-gray-400 text-sm mt-2">
+                    Ushbu sayt rasmiy emas, muxlislar tomonidan yaratilgan.
+                </p>
+            </div>
+            <div class="flex items-center gap-6 text-gray-400 text-lg">
+                <a href="#home" class="hover:text-vice-pink transition-colors" title="Bosh sahifa"><i class="fa-solid fa-house"></i></a>
+                <a href="#about" class="hover:text-vice-cyan transition-colors" title="O'yin haqida"><i class="fa-solid fa-circle-info"></i></a>
+                <a href="#media" class="hover:text-vice-orange transition-colors" title="Treyler"><i class="fa-solid fa-play"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- TREYLER MODAL OYNASI -->
+    <div id="trailer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+        <div class="relative w-full max-w-4xl bg-vice-card border border-white/15 rounded-3xl overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-white/10">
+                <h4 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-vice-pink"></span>
+                    GTA VI — Treyler Ko'rish (Simulyatsiya)
+                </h4>
+                <button onclick="closeTrailerModal()" class="text-gray-400 hover:text-white text-xl p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <!-- Pleyer maydoni -->
+            <div class="aspect-video relative bg-gradient-to-br from-[#1a0526] via-[#4a0d38] to-[#0a0a0f] flex flex-col items-center justify-center p-6 text-center">
+                <div class="w-20 h-20 rounded-full bg-vice-pink/20 border-2 border-vice-pink flex items-center justify-center text-vice-pink text-3xl mb-4 animate-pulse">
+                    <i class="fa-solid fa-play ml-1"></i>
+                </div>
+                <h5 class="font-display font-bold text-2xl sm:text-3xl text-white mb-2">Leonida Shtati Treyleri</h5>
+                <p class="text-gray-300 text-sm max-w-md mb-6">
+                    Bu fan-sayt uchun maxsus tayyorlangan interaktiv treyler ko'rinishi.
+                </p>
+                <!-- Simulyatsiya progress bari -->
+                <div class="w-full max-w-md bg-white/10 rounded-full h-1.5 overflow-hidden">
+                    <div class="h-full bg-gradient-to-r from-vice-pink via-vice-orange to-vice-cyan w-2/3 animate-pulse"></div>
+                </div>
+                <div class="flex justify-between w-full max-w-md text-xs text-gray-400 mt-2">
+                    <span>01:02</span>
+                    <span>01:30</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- XABARNOMA (TOAST) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-vice-card border border-vice-cyan/50 text-white px-6 py-4 rounded-2xl shadow-[0_10px_30px_rgba(0,240,255,0.25)] flex items-center gap-3">
+        <i class="fa-solid fa-circle-check text-vice-cyan text-xl"></i>
+        <span id="toast-message" class="text-sm font-medium">Muvaffaqiyatli obuna bo'ldingiz!</span>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Mobil menyuni ochish/yopish
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Leonida joylari ma'lumotlari
+        const locationsData = {
+            'vice-city': {
+                title: 'Vice City',
+                badge: 'Metropolis',
+                desc: "Leonida shtatining yuragi. Neon chiroqlarga burkangan mehmonxonalar, hashamatli yaxtalar, qimmatbaho avtomobillar va hech qachon uxlamaydigan tungi hayot markazi.",
+                vibe: 'Neon & Glamour',
+                activity: 'Tungi klublar & Poygalar',
+                gradient: 'from-vice-purple via-vice-pink to-vice-orange'
+            },
+            'leonida-keys': {
+                title: 'Leonida Keys',
+                badge: 'Tropik orollar',
+                desc: "Moviy suvlar bilan o'ralgan go'zal orollar zanjiri. Uzun ko'priklar orqali oroldan orolga sayohat qiling, dengiz bo'yida dam oling va suv sporti bilan shug'ullaning.",
+                vibe: 'Tropik & Sokin',
+                activity: 'Katerlar & Sayohat',
+                gradient: 'from-cyan-500 via-blue-600 to-indigo-900'
+            },
+            'grassrivers': {
+                title: 'Grassrivers',
+                badge: 'Yovvoyi tabiat',
+                desc: "Sirli botqoqliklar va yovvoyi tabiat maskani. Bu yerda havo kemalarida (airboat) harakatlanib, tabiat qo'ynidagi kutilmagan hodisalarga duch kelasiz.",
+                vibe: 'Yovvoyi & Sirli',
+                activity: 'Botqoqlik sayri',
+                gradient: 'from-emerald-600 via-teal-700 to-slate-900'
+            },
+            'port-gellhorn': {
+                title: 'Port Gellhorn',
+                badge: 'Sanoat hududi',
+                desc: "Eski motellar, bo'sh ko'chalar va shovqinli port hududi. Shaharning hashamatli hayotidan uzoqda bo'lgan bu joyda o'ziga xos qoidalar hukm suradi.",
+                vibe: 'Qattiq & Realistik',
+                activity: 'Topshiriqlar & Sarguzasht',
+                gradient: 'from-orange-600 via-red-700 to-stone-900'
+            }
+        };
+
+        function switchLocation(key) {
+            const data = locationsData[key];
+            if (!data) return;
+
+            // Tab tugmalarini yangilash
+            document.querySelectorAll('.loc-tab').forEach(btn => {
+                btn.className = 'loc-tab px-6 py-3 rounded-full text-sm font-semibold transition-all bg-white/5 text-gray-300 hover:bg-white/10 border border-white/10';
+            });
+            const activeTab = document.getElementById('tab-' + key);
+            activeTab.className = 'loc-tab px-6 py-3 rounded-full text-sm font-semibold transition-all bg-vice-pink text-white shadow-[0_0_15px_rgba(255,42,133,0.4)]';
+
+            // Kontentni yangilash
+            document.getElementById('loc-title').textContent = data.title;
+            document.getElementById('loc-badge').textContent = data.badge;
+            document.getElementById('loc-desc').textContent = data.desc;
+            document.getElementById('loc-vibe').textContent = data.vibe;
+            document.getElementById('loc-activity').textContent = data.activity;
+            
+            const artEl = document.getElementById('loc-art');
+            artEl.className = `relative p-8 flex items-end min-h-[260px] bg-gradient-to-tr transition-all duration-500 ${data.gradient}`;
+        }
+
+        // Treyler Modal funksiyalari
+        const trailerModal = document.getElementById('trailer-modal');
+        function openTrailerModal() {
+            trailerModal.classList.remove('hidden');
+            trailerModal.classList.add('flex');
+        }
+        function closeTrailerModal() {
+            trailerModal.classList.add('hidden');
+            trailerModal.classList.remove('flex');
+        }
+        trailerModal.addEventListener('click', (e) => {
+            if (e.target === trailerModal) closeTrailerModal();
+        });
+
+        // Yangiliklarga obuna bo'lish va Toast xabarnomasi
+        const newsletterForm = document.getElementById('newsletter-form');
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+
+        function showToast(msg) {
+            toastMessage.textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3500);
+        }
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const emailInput = document.getElementById('email-input');
+            if (emailInput.value.trim()) {
+                showToast("Rahmat! Siz yangiliklarga muvaffaqiyatli obuna bo'ldingiz.");
+                emailInput.value = '';
+            }
+        });
+    </script>
+</body>
+</html>
