@@ -1,0 +1,59 @@
+name: GTA 6 Website CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: HTML/CSS Tekshiruv
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repozitoriyni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Asosiy fayllar borligini tekshirish
+        run: |
+          if [ ! -f "index.html" ]; then
+            echo "Xato: index.html topilmadi!"
+            exit 1
+          fi
+          echo "index.html topildi."
+
+  deploy:
+    name: GitHub Pages ga joylash
+    needs: check
+    if: github.event_name != 'pull_request'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Repozitoriyni yuklab olish
+        uses: actions/checkout@v4
+
+      - name: Pages ni sozlash
+        uses: actions/configure-pages@v5
+
+      - name: Sayt fayllarini yuklash
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'
+
+      - name: Deploy qilish
+        id: deployment
+        uses: actions/deploy-pages@v4
